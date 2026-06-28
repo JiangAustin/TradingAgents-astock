@@ -45,6 +45,13 @@ from tradingagents.agents.utils.agent_utils import (
     get_dragon_tiger_board,
     get_lockup_expiry,
     get_industry_comparison,
+    get_company_announcements,
+    get_broker_opinions,
+    get_hot_events,
+    get_industry_research_reports,
+    get_interactive_qa,
+    get_invest_calendar,
+    get_stock_research_reports,
 )
 
 from .checkpointer import checkpoint_step, clear_checkpoint, get_checkpointer, thread_id
@@ -183,6 +190,13 @@ class TradingAgentsGraph:
                     get_news,
                     get_global_news,
                     get_insider_transactions,
+                    get_company_announcements,
+                    get_interactive_qa,
+                    get_stock_research_reports,
+                    get_industry_research_reports,
+                    get_broker_opinions,
+                    get_hot_events,
+                    get_invest_calendar,
                 ]
             ),
             "fundamentals": ToolNode(
@@ -193,12 +207,22 @@ class TradingAgentsGraph:
                     get_income_statement,
                     get_profit_forecast,
                     get_industry_comparison,
+                    get_stock_research_reports,
+                    get_industry_research_reports,
+                    get_broker_opinions,
+                    get_interactive_qa,
+                    get_company_announcements,
                 ]
             ),
             "policy": ToolNode(
                 [
                     get_news,
                     get_global_news,
+                    get_company_announcements,
+                    get_industry_research_reports,
+                    get_broker_opinions,
+                    get_hot_events,
+                    get_invest_calendar,
                 ]
             ),
             "hot_money": ToolNode(
@@ -212,6 +236,8 @@ class TradingAgentsGraph:
                     get_fund_flow,
                     get_dragon_tiger_board,
                     get_industry_comparison,
+                    get_hot_events,
+                    get_company_announcements,
                 ]
             ),
             "lockup": ToolNode(
@@ -220,6 +246,8 @@ class TradingAgentsGraph:
                     get_news,
                     get_fundamentals,
                     get_lockup_expiry,
+                    get_company_announcements,
+                    get_invest_calendar,
                 ]
             ),
         }

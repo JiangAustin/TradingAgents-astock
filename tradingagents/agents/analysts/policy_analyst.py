@@ -1,7 +1,12 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from tradingagents.agents.utils.agent_utils import (
     build_instrument_context,
+    get_broker_opinions,
+    get_company_announcements,
     get_global_news,
+    get_hot_events,
+    get_industry_research_reports,
+    get_invest_calendar,
     get_language_instruction,
     get_news,
 )
@@ -18,6 +23,11 @@ def create_policy_analyst(llm):
         tools = [
             get_news,
             get_global_news,
+            get_company_announcements,
+            get_industry_research_reports,
+            get_broker_opinions,
+            get_hot_events,
+            get_invest_calendar,
         ]
 
         system_message = (
@@ -37,6 +47,11 @@ def create_policy_analyst(llm):
             "\n\n请使用以下工具："
             "\n- `get_news(query, start_date, end_date)`：搜索与公司/行业相关的政策新闻"
             "\n- `get_global_news(curr_date, look_back_days, limit)`：获取宏观经济和政策面新闻"
+            "\n- `get_company_announcements(ticker, curr_date)`：获取公司公告，检查政策/监管相关披露"
+            "\n- `get_industry_research_reports(industry_code, curr_date)`：获取行业研报，识别政策对产业链的影响"
+            "\n- `get_broker_opinions(curr_date)`：获取券商观点，观察机构对政策主题的解读"
+            "\n- `get_hot_events(size)`：获取市场热门政策/主题事件"
+            "\n- `get_invest_calendar(year_month)`：获取未来政策/事件窗口"
             "\n\n撰写详细的政策分析报告，明确给出政策面对该公司的总体评级（重大利好/利好/中性/利空/重大利空），并量化影响程度。报告末尾附 Markdown 表格列出关键政策事件、影响方向和持续时间。"
             "\n\n📋 必采清单 — 以下数据点必须出现在报告中，无法获取时标注 [数据缺失: xxx]："
             "\n1. 近期相关政策事件清单（含发布日期和发布机构）"
@@ -44,6 +59,7 @@ def create_policy_analyst(llm):
             "\n3. 政策影响力度评级（强/中/弱）"
             "\n4. 政策影响时间窗口估算"
             "\n5. 政策面总体评级"
+            "\n6. 未来 30 天关键政策/事件窗口（如有）"
             + get_language_instruction()
         )
 

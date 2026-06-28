@@ -28,6 +28,15 @@ from tradingagents.agents.utils.signal_data_tools import (
     get_lockup_expiry,
     get_industry_comparison,
 )
+from tradingagents.agents.utils.go_stock_research_tools import (
+    get_broker_opinions,
+    get_company_announcements,
+    get_hot_events,
+    get_industry_research_reports,
+    get_interactive_qa,
+    get_invest_calendar,
+    get_stock_research_reports,
+)
 
 
 def get_language_instruction() -> str:

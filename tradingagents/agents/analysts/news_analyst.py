@@ -1,9 +1,16 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from tradingagents.agents.utils.agent_utils import (
     build_instrument_context,
+    get_broker_opinions,
+    get_company_announcements,
     get_global_news,
+    get_hot_events,
+    get_industry_research_reports,
+    get_interactive_qa,
+    get_invest_calendar,
     get_language_instruction,
     get_news,
+    get_stock_research_reports,
 )
 from tradingagents.dataflows.config import get_config
 
@@ -16,6 +23,13 @@ def create_news_analyst(llm):
         tools = [
             get_news,
             get_global_news,
+            get_company_announcements,
+            get_interactive_qa,
+            get_stock_research_reports,
+            get_industry_research_reports,
+            get_broker_opinions,
+            get_hot_events,
+            get_invest_calendar,
         ]
 
         system_message = (
@@ -28,6 +42,13 @@ def create_news_analyst(llm):
             "\n\n请使用以下工具："
             "\n- `get_news(query, start_date, end_date)`：获取公司相关的个股新闻"
             "\n- `get_global_news(curr_date, look_back_days, limit)`：获取宏观经济和市场整体新闻"
+            "\n- `get_company_announcements(ticker, curr_date)`：获取上市公司正式公告"
+            "\n- `get_interactive_qa(ticker_or_keyword, curr_date)`：获取互动易/投关问答"
+            "\n- `get_stock_research_reports(ticker, curr_date)`：获取券商研报和评级变化"
+            "\n- `get_industry_research_reports(industry_code, curr_date)`：获取行业研报，辅助判断行业新闻的基本面含义"
+            "\n- `get_broker_opinions(curr_date)`：获取市场近期券商观点，识别机构关注方向"
+            "\n- `get_hot_events(size)`：获取市场热门事件/话题"
+            "\n- `get_invest_calendar(year_month)`：获取投资日历和未来事件窗口"
             "\n\n撰写全面的新闻分析报告，区分利好/利空/中性消息，评估影响程度和持续时间。报告末尾附 Markdown 表格汇总关键新闻事件及其影响评级。"
             "\n\n📋 必采清单 — 以下数据点必须出现在报告中，无法获取时标注 [数据缺失: xxx]："
             "\n1. 个股新闻条数和时间范围"
@@ -35,6 +56,7 @@ def create_news_analyst(llm):
             "\n3. 关键事件时间线（至少列出 3 个重要事件及日期）"
             "\n4. 利好/利空/中性事件分类统计"
             "\n5. 风险事件清单（如有）"
+            "\n6. 正式公告/互动问答/研报中至少两类交叉验证结论"
             + get_language_instruction()
         )
 

@@ -30,6 +30,20 @@ FAILURE_MARKERS = [
     "工具调用失败",
 ]
 
+ENHANCED_EVIDENCE_TERMS = {
+    "news": ["公告", "互动", "研报", "投资日历", "热门事件"],
+    "fundamentals": ["研报", "互动", "公告", "一致预期"],
+    "policy": ["公告", "投资日历", "热门事件", "政策"],
+    "hot_money": ["热门事件", "公告", "题材", "催化"],
+    "lockup": ["公告", "投资日历", "解禁", "减持"],
+}
+
+
+def _missing_enhanced_evidence(analyst_type: str, report: str) -> list[str]:
+    """Return enhanced go-stock-derived evidence terms absent from a report."""
+    terms = ENHANCED_EVIDENCE_TERMS.get(analyst_type, [])
+    return [term for term in terms if term not in report]
+
 
 def _hard_check_report(analyst_type: str, report: str) -> tuple:
     """Run hard checks on a single report. Returns (grade, detail)."""
@@ -56,8 +70,14 @@ def _hard_check_report(analyst_type: str, report: str) -> tuple:
     if missing_count > 0:
         issues.append(f"{missing_count} 处数据缺失")
 
+    missing_enhanced = _missing_enhanced_evidence(analyst_type, report)
+    if missing_enhanced:
+        issues.append("缺少增强证据: " + "/".join(missing_enhanced))
+
     if missing_count >= 3:
         return ("C", "；".join(issues))
+    if len(missing_enhanced) >= 3:
+        return ("B", "；".join(issues))
     if not has_table or missing_count > 0:
         return ("B", "；".join(issues) if issues else "基本合格")
 
@@ -108,10 +128,12 @@ def _build_review_prompt(
 
 评级标准：
 - A: 必采清单全部覆盖，数据时效匹配，有汇总表格
-- B: 缺少 1-2 项非关键数据，整体可用
+- B: 缺少 1-2 项非关键数据，或缺少部分增强证据（公告/互动/研报/热门事件/投资日历），整体可用
 - C: 缺少 3+ 项或有数据时效问题，需谨慎使用
 - D: 大量缺失或主要为失败信息，可信度低
 - F: 报告为空或完全无效
+
+增强证据要求：新闻/基本面/政策/游资/解禁报告应尽量交叉引用正式公告、互动问答、券商研报、热门事件或投资日历；若未使用，请在缺失项中指出。
 """
 
 

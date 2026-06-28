@@ -288,6 +288,19 @@ def _em_get(url, params=None, headers=None, timeout=15, **kwargs):
         _em_last_call[0] = time.time()
 
 
+def _em_post(url, data=None, json=None, headers=None, timeout=15, **kwargs):
+    """东财统一 POST 入口：自动节流 + 复用 session + 默认 UA。"""
+    wait = _EM_MIN_INTERVAL - (time.time() - _em_last_call[0])
+    if wait > 0:
+        time.sleep(wait + random.uniform(0.1, 0.5))
+    try:
+        return _EM_SESSION.post(
+            url, data=data, json=json, headers=headers, timeout=timeout, **kwargs
+        )
+    finally:
+        _em_last_call[0] = time.time()
+
+
 def _eastmoney_datacenter(
     report_name: str,
     columns: str = "ALL",

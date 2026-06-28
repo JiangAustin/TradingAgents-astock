@@ -43,6 +43,15 @@ from .a_stock import (
     get_lockup_expiry as get_astock_lockup_expiry,
     get_industry_comparison as get_astock_industry_comparison,
 )
+from .go_stock_compat import (
+    get_broker_opinions as get_gostock_broker_opinions,
+    get_company_announcements as get_gostock_company_announcements,
+    get_hot_events as get_gostock_hot_events,
+    get_industry_research_reports as get_gostock_industry_research_reports,
+    get_interactive_qa as get_gostock_interactive_qa,
+    get_invest_calendar as get_gostock_invest_calendar,
+    get_stock_research_reports as get_gostock_stock_research_reports,
+)
 
 # Configuration and routing logic
 from .config import get_config
@@ -89,6 +98,18 @@ TOOLS_CATEGORIES = {
             "get_dragon_tiger_board",
             "get_lockup_expiry",
             "get_industry_comparison",
+        ]
+    },
+    "enhanced_research_data": {
+        "description": "go-stock-inspired A-share research enrichments",
+        "tools": [
+            "get_company_announcements",
+            "get_interactive_qa",
+            "get_stock_research_reports",
+            "get_industry_research_reports",
+            "get_broker_opinions",
+            "get_hot_events",
+            "get_invest_calendar",
         ]
     }
 }
@@ -174,6 +195,28 @@ VENDOR_METHODS = {
     },
     "get_industry_comparison": {
         "a_stock": get_astock_industry_comparison,
+    },
+    # enhanced_research_data (Python-native replicas of selected go-stock interfaces)
+    "get_company_announcements": {
+        "go_stock": get_gostock_company_announcements,
+    },
+    "get_interactive_qa": {
+        "go_stock": get_gostock_interactive_qa,
+    },
+    "get_stock_research_reports": {
+        "go_stock": get_gostock_stock_research_reports,
+    },
+    "get_industry_research_reports": {
+        "go_stock": get_gostock_industry_research_reports,
+    },
+    "get_broker_opinions": {
+        "go_stock": get_gostock_broker_opinions,
+    },
+    "get_hot_events": {
+        "go_stock": get_gostock_hot_events,
+    },
+    "get_invest_calendar": {
+        "go_stock": get_gostock_invest_calendar,
     },
 }
 

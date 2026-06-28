@@ -1,9 +1,11 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from tradingagents.agents.utils.agent_utils import (
     build_instrument_context,
+    get_company_announcements,
     get_concept_blocks,
     get_dragon_tiger_board,
     get_fund_flow,
+    get_hot_events,
     get_hot_stocks,
     get_industry_comparison,
     get_insider_transactions,
@@ -32,6 +34,8 @@ def create_hot_money_tracker(llm):
             get_fund_flow,
             get_dragon_tiger_board,
             get_industry_comparison,
+            get_hot_events,
+            get_company_announcements,
         ]
 
         system_message = (
@@ -59,6 +63,8 @@ def create_hot_money_tracker(llm):
             "\n- `get_fund_flow(ticker, curr_date)`：获取个股主力/散户资金流向（分钟级实时+20日历史，超大单/大单/中单/小单净流入）"
             "\n- `get_dragon_tiger_board(ticker, curr_date)`：获取龙虎榜上榜记录、买卖席位明细（营业部）、机构参与情况"
             "\n- `get_industry_comparison(ticker, curr_date)`：获取全行业横向对比（90个行业涨跌幅/成交额/净流入排名，判断板块轮动）"
+            "\n- `get_hot_events(size)`：获取市场热门事件/话题，识别题材热度"
+            "\n- `get_company_announcements(ticker, curr_date)`：获取正式公告，识别资金博弈背后的事件催化"
             "\n\n撰写详细的资金面分析报告，给出资金面总体判断（主力流入/主力流出/资金博弈/无明显信号）和短期资金面信号研判（仅供研究参考，不构成投资建议）。报告末尾附 Markdown 表格汇总量价信号、资金动向和结论。"
             "\n\n📋 必采清单 — 以下数据点必须出现在报告中，无法获取时标注 [数据缺失: xxx]："
             "\n1. 近 5 日成交量变化趋势（放量/缩量/平稳）"
@@ -67,6 +73,7 @@ def create_hot_money_tracker(llm):
             "\n4. 所属概念板块及当日板块涨幅"
             "\n5. 当日是否上榜热门股及题材归因"
             "\n6. 资金面总体判断"
+            "\n7. 当前题材热度和公告催化因素"
             + get_language_instruction()
         )
 

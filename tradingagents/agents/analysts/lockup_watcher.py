@@ -1,8 +1,10 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from tradingagents.agents.utils.agent_utils import (
     build_instrument_context,
+    get_company_announcements,
     get_fundamentals,
     get_insider_transactions,
+    get_invest_calendar,
     get_language_instruction,
     get_lockup_expiry,
     get_news,
@@ -22,6 +24,8 @@ def create_lockup_watcher(llm):
             get_news,
             get_fundamentals,
             get_lockup_expiry,
+            get_company_announcements,
+            get_invest_calendar,
         ]
 
         system_message = (
@@ -43,6 +47,8 @@ def create_lockup_watcher(llm):
             "\n- `get_fundamentals`：获取公司股本结构信息"
             "\n- `get_news(query, start_date, end_date)`：搜索解禁/减持相关新闻和公告"
             "\n- `get_lockup_expiry(ticker, curr_date)`：获取限售解禁日历（历史解禁记录+未来90天待解禁计划，含解禁数量/占比/影响评估）"
+            "\n- `get_company_announcements(ticker, curr_date)`：获取正式公告中的减持、解禁、质押、股权变动信息"
+            "\n- `get_invest_calendar(year_month)`：获取未来事件窗口，辅助识别公告披露/股东会等风险节点"
             "\n\n撰写详细的解禁/减持风险评估报告,给出减持压力总体评级(重大压力/中等压力/轻微压力/无明显压力),并估算潜在减持规模和时间窗口。报告末尾附 Markdown 表格列出关键解禁/减持事件、规模和影响评估。"
             "\n\n📋 必采清单 — 以下数据点必须出现在报告中，无法获取时标注 [数据缺失: xxx]："
             "\n1. 近 6 个月内部人/大股东交易记录（增持/减持/无变动）"
@@ -50,6 +56,7 @@ def create_lockup_watcher(llm):
             "\n3. 解禁/减持相关新闻及公告"
             "\n4. 减持压力评级（重大压力/中等压力/轻微压力/无明显压力）"
             "\n5. 未来 3 个月潜在减持风险评估"
+            "\n6. 正式公告中的减持/解禁证据链"
             + get_language_instruction()
         )
 

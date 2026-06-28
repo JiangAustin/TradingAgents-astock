@@ -2,13 +2,18 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from tradingagents.agents.utils.agent_utils import (
     build_instrument_context,
     get_balance_sheet,
+    get_broker_opinions,
     get_cashflow,
+    get_company_announcements,
     get_fundamentals,
     get_income_statement,
     get_industry_comparison,
+    get_industry_research_reports,
+    get_interactive_qa,
     get_insider_transactions,
     get_language_instruction,
     get_profit_forecast,
+    get_stock_research_reports,
 )
 from tradingagents.dataflows.config import get_config
 
@@ -25,6 +30,11 @@ def create_fundamentals_analyst(llm):
             get_income_statement,
             get_profit_forecast,
             get_industry_comparison,
+            get_stock_research_reports,
+            get_industry_research_reports,
+            get_broker_opinions,
+            get_interactive_qa,
+            get_company_announcements,
         ]
 
         system_message = (
@@ -38,6 +48,11 @@ def create_fundamentals_analyst(llm):
             "\n\n请使用以下工具获取数据："
             "\n- `get_fundamentals`：获取公司综合基本面信息（PE/PB/总市值/季报财务快照/一致预期EPS/前向PE/PEG等）"
             "\n- `get_profit_forecast`：获取机构一致预期EPS详情（覆盖机构数、EPS区间、前向PE、PEG、PE消化时间）"
+            "\n- `get_stock_research_reports(ticker, curr_date)`：获取券商研报、评级和盈利预测变化"
+            "\n- `get_industry_research_reports(industry_code, curr_date)`：获取行业研报，辅助判断行业景气度"
+            "\n- `get_broker_opinions(curr_date)`：获取近期券商观点，识别机构关注方向"
+            "\n- `get_interactive_qa(ticker_or_keyword, curr_date)`：获取投资者问答，用于识别管理层回应和市场关注点"
+            "\n- `get_company_announcements(ticker, curr_date)`：获取正式公告，校验财务/经营事件"
             "\n- `get_balance_sheet`：资产负债表详细数据"
             "\n- `get_cashflow`：现金流量表详细数据"
             "\n- `get_income_statement`：利润表详细数据"
@@ -51,6 +66,7 @@ def create_fundamentals_analyst(llm):
             "\n5. 资产负债率"
             "\n6. 经营性现金流与净利润比值"
             "\n7. 机构一致预期 EPS（调用 get_profit_forecast 获取）"
+            "\n8. 最近个股研报、行业研报、券商观点、公告、互动问答中的基本面变化证据"
             + get_language_instruction()
         )
 

@@ -53,8 +53,10 @@ class Propagator:
             "sentiment_report": "",
             "news_report": "",
             "policy_report": "",
+            "institution_report": "",
             "hot_money_report": "",
             "lockup_report": "",
+            "event_report": "",
         }
 
     def get_graph_args(self, callbacks: Optional[List] = None) -> Dict[str, Any]:

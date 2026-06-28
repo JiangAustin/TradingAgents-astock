@@ -12,8 +12,10 @@ def create_bull_researcher(llm):
         news_report = state["news_report"]
         fundamentals_report = state["fundamentals_report"]
         policy_report = state.get("policy_report", "")
+        institution_report = state.get("institution_report", "")
         hot_money_report = state.get("hot_money_report", "")
         lockup_report = state.get("lockup_report", "")
+        event_report = state.get("event_report", "")
         data_quality_summary = state.get("data_quality_summary", "")
 
         prompt = f"""You are a Bull Analyst advocating for investing in this A-share (China mainland) stock. Your task is to build a strong, evidence-based case emphasizing growth potential, competitive advantages, and positive market indicators. Leverage the provided research and data to address concerns and counter bearish arguments effectively.
@@ -38,8 +40,10 @@ Social media sentiment report: {sentiment_report}
 Latest news report: {news_report}
 Company fundamentals report: {fundamentals_report}
 Policy analysis report: {policy_report}
+Institution views report: {institution_report}
 Hot money / capital flow report: {hot_money_report}
 Lockup expiry / insider reduction report: {lockup_report}
+Event window report: {event_report}
 Data quality assessment: {data_quality_summary}
 Conversation history of the debate: {history}
 Last bear argument: {current_response}

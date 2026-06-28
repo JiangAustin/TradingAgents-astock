@@ -12,8 +12,10 @@ def create_bear_researcher(llm):
         news_report = state["news_report"]
         fundamentals_report = state["fundamentals_report"]
         policy_report = state.get("policy_report", "")
+        institution_report = state.get("institution_report", "")
         hot_money_report = state.get("hot_money_report", "")
         lockup_report = state.get("lockup_report", "")
+        event_report = state.get("event_report", "")
         data_quality_summary = state.get("data_quality_summary", "")
 
         prompt = f"""You are a Bear Analyst making the case against investing in this A-share (China mainland) stock. Your goal is to present a well-reasoned argument emphasizing risks, challenges, and negative indicators unique to the Chinese market. Leverage the provided research and data to highlight potential downsides and counter bullish arguments effectively.
@@ -39,8 +41,10 @@ Social media sentiment report: {sentiment_report}
 Latest news report: {news_report}
 Company fundamentals report: {fundamentals_report}
 Policy analysis report: {policy_report}
+Institution views report: {institution_report}
 Hot money / capital flow report: {hot_money_report}
 Lockup expiry / insider reduction report: {lockup_report}
+Event window report: {event_report}
 Data quality assessment: {data_quality_summary}
 Conversation history of the debate: {history}
 Last bull argument: {current_response}

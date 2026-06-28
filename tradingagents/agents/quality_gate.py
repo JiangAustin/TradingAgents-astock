@@ -6,8 +6,10 @@ REPORT_FIELDS = {
     "news": "news_report",
     "fundamentals": "fundamentals_report",
     "policy": "policy_report",
+    "institution": "institution_report",
     "hot_money": "hot_money_report",
     "lockup": "lockup_report",
+    "event": "event_report",
 }
 
 ANALYST_NAMES = {
@@ -16,8 +18,10 @@ ANALYST_NAMES = {
     "news": "新闻分析师",
     "fundamentals": "基本面分析师",
     "policy": "政策分析师",
+    "institution": "机构观点分析师",
     "hot_money": "游资追踪师",
     "lockup": "解禁监控师",
+    "event": "事件窗口分析师",
 }
 
 MIN_REPORT_LENGTH = 200
@@ -34,8 +38,10 @@ ENHANCED_EVIDENCE_TERMS = {
     "news": ["公告", "互动", "研报", "投资日历", "热门事件"],
     "fundamentals": ["研报", "互动", "公告", "一致预期"],
     "policy": ["公告", "投资日历", "热门事件", "政策"],
+    "institution": ["研报", "券商观点", "一致预期", "行业研报"],
     "hot_money": ["热门事件", "公告", "题材", "催化"],
     "lockup": ["公告", "投资日历", "解禁", "减持"],
+    "event": ["公告", "投资日历", "热门事件", "触发条件"],
 }
 
 
@@ -100,7 +106,7 @@ def _build_review_prompt(
 
     all_reports = "\n\n".join(report_sections)
 
-    return f"""你是数据质量审核员。以下是 7 位分析师对 {ticker} 在 {trade_date} 的研究报告。请逐一审核。
+    return f"""你是数据质量审核员。以下是 DeepResearch 分析师对 {ticker} 在 {trade_date} 的研究报告。请逐一审核。
 
 {all_reports}
 
@@ -119,8 +125,10 @@ def _build_review_prompt(
 | 新闻分析师 | ... | ... | ... | ... |
 | 基本面分析师 | ... | ... | ... | ... |
 | 政策分析师 | ... | ... | ... | ... |
+| 机构观点分析师 | ... | ... | ... | ... |
 | 游资追踪师 | ... | ... | ... | ... |
 | 解禁监控师 | ... | ... | ... | ... |
+| 事件窗口分析师 | ... | ... | ... | ... |
 
 **整体评级**: A/B/C/D/F
 **数据可信度**: 高/中/低

@@ -67,7 +67,7 @@ class TradingAgentsGraph:
 
     def __init__(
         self,
-        selected_analysts=["market", "social", "news", "fundamentals", "policy", "hot_money", "lockup"],
+        selected_analysts=["market", "social", "news", "fundamentals", "policy", "institution", "hot_money", "lockup", "event"],
         debug=False,
         config: Dict[str, Any] = None,
         callbacks: Optional[List] = None,
@@ -225,6 +225,14 @@ class TradingAgentsGraph:
                     get_invest_calendar,
                 ]
             ),
+            "institution": ToolNode(
+                [
+                    get_profit_forecast,
+                    get_stock_research_reports,
+                    get_industry_research_reports,
+                    get_broker_opinions,
+                ]
+            ),
             "hot_money": ToolNode(
                 [
                     get_stock_data,
@@ -248,6 +256,14 @@ class TradingAgentsGraph:
                     get_lockup_expiry,
                     get_company_announcements,
                     get_invest_calendar,
+                ]
+            ),
+            "event": ToolNode(
+                [
+                    get_company_announcements,
+                    get_invest_calendar,
+                    get_hot_events,
+                    get_news,
                 ]
             ),
         }

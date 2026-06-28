@@ -56,6 +56,11 @@ class MessageBuffer:
         "social": "Social Analyst",
         "news": "News Analyst",
         "fundamentals": "Fundamentals Analyst",
+        "policy": "Policy Analyst",
+        "institution": "Institution Analyst",
+        "hot_money": "Hot_money Analyst",
+        "lockup": "Lockup Analyst",
+        "event": "Event Analyst",
     }
 
     # Report section mapping: section -> (analyst_key for filtering, finalizing_agent)
@@ -66,6 +71,11 @@ class MessageBuffer:
         "sentiment_report": ("social", "Social Analyst"),
         "news_report": ("news", "News Analyst"),
         "fundamentals_report": ("fundamentals", "Fundamentals Analyst"),
+        "policy_report": ("policy", "Policy Analyst"),
+        "institution_report": ("institution", "Institution Analyst"),
+        "hot_money_report": ("hot_money", "Hot_money Analyst"),
+        "lockup_report": ("lockup", "Lockup Analyst"),
+        "event_report": ("event", "Event Analyst"),
         "investment_plan": (None, "Research Manager"),
         "trader_investment_plan": (None, "Trader"),
         "final_trade_decision": (None, "Portfolio Manager"),

@@ -51,6 +51,14 @@ class ConditionalLogic:
             return "tools_policy"
         return "Msg Clear Policy"
 
+    def should_continue_institution(self, state: AgentState):
+        """Determine if institution analysis should continue."""
+        messages = state["messages"]
+        last_message = messages[-1]
+        if last_message.tool_calls:
+            return "tools_institution"
+        return "Msg Clear Institution"
+
     def should_continue_hot_money(self, state: AgentState):
         """Determine if hot money tracking should continue."""
         messages = state["messages"]
@@ -66,6 +74,14 @@ class ConditionalLogic:
         if last_message.tool_calls:
             return "tools_lockup"
         return "Msg Clear Lockup"
+
+    def should_continue_event(self, state: AgentState):
+        """Determine if event window analysis should continue."""
+        messages = state["messages"]
+        last_message = messages[-1]
+        if last_message.tool_calls:
+            return "tools_event"
+        return "Msg Clear Event"
 
     def should_continue_debate(self, state: AgentState) -> str:
         """Determine if debate should continue."""

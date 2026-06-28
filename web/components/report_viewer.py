@@ -30,8 +30,10 @@ _ANALYST_SECTIONS = [
     ("news_report", "📰 新闻舆情"),
     ("fundamentals_report", "📋 基本面"),
     ("policy_report", "🏛️ 政策分析"),
+    ("institution_report", "🏦 机构观点"),
     ("hot_money_report", "🔥 游资追踪"),
     ("lockup_report", "🔒 解禁/减持"),
+    ("event_report", "🗓️ 事件窗口"),
 ]
 
 

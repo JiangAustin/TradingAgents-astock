@@ -8,3 +8,8 @@ class AnalystType(str, Enum):
     SOCIAL = "social"
     NEWS = "news"
     FUNDAMENTALS = "fundamentals"
+    POLICY = "policy"
+    INSTITUTION = "institution"
+    HOT_MONEY = "hot_money"
+    LOCKUP = "lockup"
+    EVENT = "event"

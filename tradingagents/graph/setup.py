@@ -27,7 +27,7 @@ class GraphSetup:
         self.conditional_logic = conditional_logic
 
     def setup_graph(
-        self, selected_analysts=["market", "social", "news", "fundamentals", "policy", "hot_money", "lockup"]
+        self, selected_analysts=["market", "social", "news", "fundamentals", "policy", "institution", "hot_money", "lockup", "event"]
     ):
         """Set up and compile the agent workflow graph.
 
@@ -38,8 +38,10 @@ class GraphSetup:
                 - "news": News analyst
                 - "fundamentals": Fundamentals analyst
                 - "policy": Policy analyst (A-stock specific)
+                - "institution": Institution views analyst (A-stock specific)
                 - "hot_money": Hot money / capital flow tracker (A-stock specific)
                 - "lockup": Lockup expiry / reduction watcher (A-stock specific)
+                - "event": Event window analyst (A-stock specific)
         """
         if len(selected_analysts) == 0:
             raise ValueError("Trading Agents Graph Setup Error: no analysts selected!")
@@ -84,6 +86,13 @@ class GraphSetup:
             delete_nodes["policy"] = create_msg_delete()
             tool_nodes["policy"] = self.tool_nodes["policy"]
 
+        if "institution" in selected_analysts:
+            analyst_nodes["institution"] = create_institution_analyst(
+                self.quick_thinking_llm
+            )
+            delete_nodes["institution"] = create_msg_delete()
+            tool_nodes["institution"] = self.tool_nodes["institution"]
+
         if "hot_money" in selected_analysts:
             analyst_nodes["hot_money"] = create_hot_money_tracker(
                 self.quick_thinking_llm
@@ -97,6 +106,13 @@ class GraphSetup:
             )
             delete_nodes["lockup"] = create_msg_delete()
             tool_nodes["lockup"] = self.tool_nodes["lockup"]
+
+        if "event" in selected_analysts:
+            analyst_nodes["event"] = create_event_analyst(
+                self.quick_thinking_llm
+            )
+            delete_nodes["event"] = create_msg_delete()
+            tool_nodes["event"] = self.tool_nodes["event"]
 
         # Create quality gate node
         quality_gate_node = create_quality_gate(self.quick_thinking_llm)

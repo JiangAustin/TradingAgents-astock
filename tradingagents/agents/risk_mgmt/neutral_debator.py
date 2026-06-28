@@ -14,8 +14,10 @@ def create_neutral_debator(llm):
         news_report = state["news_report"]
         fundamentals_report = state["fundamentals_report"]
         policy_report = state.get("policy_report", "")
+        institution_report = state.get("institution_report", "")
         hot_money_report = state.get("hot_money_report", "")
         lockup_report = state.get("lockup_report", "")
+        event_report = state.get("event_report", "")
 
         trader_decision = state["trader_investment_plan"]
 
@@ -41,8 +43,10 @@ Social Media Sentiment Report: {sentiment_report}
 Latest News Report: {news_report}
 Company Fundamentals Report: {fundamentals_report}
 Policy Analysis Report: {policy_report}
+Institution Views Report: {institution_report}
 Hot Money / Capital Flow Report: {hot_money_report}
 Lockup Expiry / Insider Reduction Report: {lockup_report}
+Event Window Report: {event_report}
 Conversation history: {history} Last aggressive argument: {current_aggressive_response} Last conservative argument: {current_conservative_response}. If no responses yet, present your own argument.
 
 Advocate for a balanced, position-sized approach that captures A-share upside while respecting the market's structural constraints. Output conversationally without special formatting."""

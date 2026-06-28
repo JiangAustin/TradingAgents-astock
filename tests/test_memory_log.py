@@ -607,6 +607,17 @@ class TestPortfolioManagerInjection:
         pm_node(state)
         assert "Lessons from prior decisions" not in captured["prompt"]
 
+    def test_pm_prompt_includes_institution_and_event_checks(self):
+        captured = {}
+        llm = _structured_pm_llm(captured)
+        pm_node = create_portfolio_manager(llm)
+        pm_node(_make_pm_state())
+        prompt = captured["prompt"]
+        assert "Institution consensus and divergence" in prompt
+        assert "Event-window risk" in prompt
+        assert "30/60/90 day catalysts" in prompt
+        assert "hot money, institution views, and event windows disagree" in prompt
+
     def test_pm_returns_rendered_markdown_with_rating(self):
         """The structured PortfolioDecision is rendered to markdown that
         downstream consumers (memory log, signal processor, CLI display)

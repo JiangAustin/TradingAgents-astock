@@ -15,6 +15,11 @@ ANALYST_ORDER = [
     ("Social Media Analyst", AnalystType.SOCIAL),
     ("News Analyst", AnalystType.NEWS),
     ("Fundamentals Analyst", AnalystType.FUNDAMENTALS),
+    ("Policy Analyst", AnalystType.POLICY),
+    ("Institution Analyst", AnalystType.INSTITUTION),
+    ("Hot Money Tracker", AnalystType.HOT_MONEY),
+    ("Lockup Watcher", AnalystType.LOCKUP),
+    ("Event Window Analyst", AnalystType.EVENT),
 ]
 
 

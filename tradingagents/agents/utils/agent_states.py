@@ -57,8 +57,10 @@ class AgentState(MessagesState):
     ]
     fundamentals_report: Annotated[str, "Report from the Fundamentals Researcher"]
     policy_report: Annotated[str, "Report from the Policy Analyst (A-stock specific)"]
+    institution_report: Annotated[str, "Report from the Institution Analyst (A-stock specific)"]
     hot_money_report: Annotated[str, "Report from the Hot Money Tracker (A-stock specific)"]
     lockup_report: Annotated[str, "Report from the Lockup/Reduction Watcher (A-stock specific)"]
+    event_report: Annotated[str, "Report from the Event Window Analyst (A-stock specific)"]
 
     # data quality gate
     data_quality_summary: Annotated[str, "Quality gate assessment of all analyst reports (hard checks + LLM review)"]

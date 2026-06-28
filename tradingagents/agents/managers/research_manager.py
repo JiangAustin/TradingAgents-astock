@@ -23,7 +23,12 @@ def create_research_manager(llm):
 
 {instrument_context}
 
-Note: This is an A-share (China mainland) stock. Factor in regulatory policy impact, hot money / capital flow dynamics, and lockup expiry / insider reduction risks when synthesising the debate.
+Note: This is an A-share (China mainland) stock. Factor in regulatory policy impact, institution consensus / broker-research divergence, hot money / capital flow dynamics, lockup expiry / insider reduction risks, and forward event windows when synthesising the debate.
+
+Decision discipline:
+- Compare the bull/bear arguments against institution consensus: recent stock research reports, industry research, broker opinions, EPS expectations, forward PE, and PEG.
+- Identify whether upcoming events in the next 30/60/90 days are catalysts, risk windows, or evidence checkpoints.
+- Do not let hot-money momentum override confirmed negative event risk or broad institutional downgrades without explaining why.
 
 ---
 

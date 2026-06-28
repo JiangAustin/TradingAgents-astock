@@ -53,6 +53,11 @@ def create_portfolio_manager(llm):
 - ST/delisting risk: ST or *ST status signals regulatory warning; factor into position sizing
 - Margin eligibility: not all A-shares are margin-eligible; assume cash-only unless stated
 
+**DeepResearch Evidence Checks** (must factor into your decision):
+- Institution consensus and divergence: broker research, industry research, EPS expectations, forward PE, and PEG
+- Event-window risk: next 30/60/90 day catalysts, earnings/announcement windows, shareholder meetings, lockup/reduction events, and policy events
+- Evidence conflict handling: when hot money, institution views, and event windows disagree, explicitly state which evidence receives the highest weight and why
+
 ---
 
 **Rating Scale** (use exactly one):

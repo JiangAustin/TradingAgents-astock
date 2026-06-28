@@ -24,17 +24,23 @@ def create_trader(llm):
 
         # Collect A-stock specific analyst reports
         policy_report = state.get("policy_report", "")
+        institution_report = state.get("institution_report", "")
         hot_money_report = state.get("hot_money_report", "")
         lockup_report = state.get("lockup_report", "")
+        event_report = state.get("event_report", "")
 
         # Build optional A-stock context block
         astock_context_parts = []
         if policy_report:
             astock_context_parts.append(f"Policy Analysis Report:\n{policy_report}")
+        if institution_report:
+            astock_context_parts.append(f"Institution Views Report:\n{institution_report}")
         if hot_money_report:
             astock_context_parts.append(f"Hot Money / Capital Flow Report:\n{hot_money_report}")
         if lockup_report:
             astock_context_parts.append(f"Lockup Expiry / Insider Reduction Report:\n{lockup_report}")
+        if event_report:
+            astock_context_parts.append(f"Event Window Report:\n{event_report}")
         astock_context = "\n\n".join(astock_context_parts)
 
         messages = [
@@ -57,7 +63,7 @@ def create_trader(llm):
                 "role": "user",
                 "content": (
                     f"Based on a comprehensive analysis by a team of analysts (including market, "
-                    f"sentiment, news, fundamentals, policy, capital flow, and lockup/reduction "
+                    f"sentiment, news, fundamentals, policy, institution views, capital flow, lockup/reduction, and event-window "
                     f"specialists), here is an investment plan for {company_name}.\n\n"
                     f"{instrument_context}\n\n"
                     f"Proposed Investment Plan:\n{investment_plan}\n\n"

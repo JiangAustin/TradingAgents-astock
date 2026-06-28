@@ -15,6 +15,7 @@ from web.history import (
     get_incomplete_history,
     record_incomplete_task,
 )
+from web.stock_display import resolve_stock_name
 
 # Provider display names in recommended order
 _PROVIDERS: list[tuple[str, str]] = [
@@ -47,6 +48,13 @@ def _resolve_user_input(raw: str) -> tuple[str, str | None]:
         return code, None
     except ValueError as e:
         return "", str(e)
+
+
+def _history_stock_label(ticker: str) -> str:
+    """Return a compact label such as '300750 宁德时代' for history lists."""
+    code = str(ticker or "").strip().upper()
+    name = resolve_stock_name(code)
+    return f"{code} {name}" if name else code
 
 
 def _clear_analysis_artifacts(ticker: str, trade_date: str) -> None:
@@ -269,7 +277,7 @@ def render_sidebar() -> None:
             }.get(entry.get("status"), "可继续")
             step = entry.get("checkpoint_step")
             step_label = f" · step {step}" if step is not None else ""
-            label = f"{t}  ·  {d}  ·  {status_label}{step_label}"
+            label = f"{_history_stock_label(t)}  ·  {d}  ·  {status_label}{step_label}"
             if st.button(
                 label,
                 key=f"resume_{t}_{d}",
@@ -292,7 +300,7 @@ def render_sidebar() -> None:
 
     for entry in history[:20]:
         t, d = entry["ticker"], entry["date"]
-        label = f"{t}  ·  {d}"
+        label = f"{_history_stock_label(t)}  ·  {d}"
         if st.button(label, key=f"hist_{t}_{d}", use_container_width=True):
             st.session_state["viewing_history"] = entry["path"]
             st.session_state["start_analysis"] = None

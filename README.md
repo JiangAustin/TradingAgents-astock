@@ -24,7 +24,7 @@
 - [为什么做这个 Fork](#为什么做这个-fork)
 - [与上游对比](#与上游对比)
 - [架构概览](#架构概览)
-- [7 个 Analyst 角色](#7-个-analyst-角色)
+- [9 个 Analyst 角色](#9-个-analyst-角色)
 - [数据源](#数据源)
 - [快速开始](#快速开始)
 - [Web UI](#web-ui)
@@ -46,8 +46,8 @@
 
 | 维度 | 原版 | 本 Fork |
 |------|------|---------|
-| **数据源** | Yahoo Finance / Alpha Vantage | mootdx + 东财 + 新浪 + 同花顺（全免费直连） |
-| **Analyst 角色** | 4 个（市场/情绪/新闻/基本面） | **7 个**（+政策分析师/游资追踪/解禁监控） |
+| **数据源** | Yahoo Finance / Alpha Vantage | mootdx + 东财 + 新浪 + 同花顺 + go-stock 兼容增强接口（全免费直连） |
+| **Analyst 角色** | 4 个（市场/情绪/新闻/基本面） | **9 个**（+政策/机构观点/游资追踪/解禁监控/事件窗口） |
 | **交易规则** | 美股（T+0、无涨跌停） | A 股（T+1、涨跌停、最小手数、交易时段） |
 | **输出语言** | 英文 | 中文报告（内部辩论保持英文以保证推理质量） |
 | **Alpha 基准** | SPY | 沪深 300（CSI 300） |
@@ -60,7 +60,7 @@
 |------|-------------------|-------------|
 | 许可证 | Apache 2.0 | **全 Apache 2.0** |
 | 部署依赖 | pip install | **开箱即用** |
-| A 股数据 | ❌ | **mootdx + 东财 + 新浪 + 同花顺（直连 HTTP）** |
+| A 股数据 | ❌ | **mootdx + 东财 + 新浪 + 同花顺 + go-stock 兼容增强接口（直连 HTTP）** |
 | A 股特化角色 | ❌ | **政策/游资/解禁 3 个深度角色** |
 | A 股交易约束 | ❌ | **T+1/涨跌停/手数/ST 全覆盖** |
 
@@ -70,9 +70,9 @@
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    7 Analyst 研报生成                      │
+│                    9 Analyst 研报生成                      │
 │  Market → Social → News → Fundamentals                   │
-│  → Policy → Hot Money → Lockup                           │
+│  → Policy → Institution → Hot Money → Lockup → Event      │
 │         （每个 Analyst 带工具循环）                          │
 ├─────────────────────────────────────────────────────────┤
 │               Bull vs Bear 投研辩论                       │
@@ -99,7 +99,7 @@
 
 ---
 
-## 7 个 Analyst 角色
+## 9 个 Analyst 角色
 
 ### 原版 4 角色（A 股适配）
 
@@ -107,18 +107,20 @@
 |------|------|---------|
 | 🏪 市场分析师 | K 线形态、技术指标、量价分析 | `get_stock_data`, `get_indicators` |
 | 💬 舆情分析师 | 社交媒体情绪、散户讨论热度 | `get_news` |
-| 📰 新闻分析师 | 行业新闻、公告、宏观事件 | `get_news`, `get_global_news`, `get_insider_transactions` |
-| 📊 基本面分析师 | 财报三表、盈利能力、估值 | `get_fundamentals`, `get_balance_sheet`, `get_cashflow`, `get_income_statement` |
+| 📰 新闻分析师 | 行业新闻、公告、宏观事件、互动问答、研报与热门事件 | `get_news`, `get_global_news`, `get_company_announcements`, `get_interactive_qa`, `get_stock_research_reports`, `get_hot_events`, `get_invest_calendar` |
+| 📊 基本面分析师 | 财报三表、盈利能力、估值、机构观点与公告交叉验证 | `get_fundamentals`, `get_balance_sheet`, `get_cashflow`, `get_income_statement`, `get_profit_forecast`, `get_stock_research_reports`, `get_industry_research_reports`, `get_broker_opinions` |
 
-### A 股特化 3 角色（新增）
+### A 股特化 5 角色（新增）
 
 | 角色 | 职责 | 数据工具 | 为什么需要 |
 |------|------|---------|-----------|
-| 🏛️ 政策分析师 | 监管政策、产业政策、窗口指导 | `get_news`, `get_global_news` | A 股是政策市，政策变化直接影响板块轮动 |
-| 🔥 游资追踪师 | 龙虎榜、大单流向、主力资金动态 | `get_stock_data`, `get_news`, `get_insider_transactions` | 游资是 A 股短线定价的核心力量 |
-| 🔓 解禁监控师 | 限售股解禁、大股东减持、股权质押 | `get_insider_transactions`, `get_news`, `get_fundamentals` | 解禁是 A 股特有的重大供给冲击因素 |
+| 🏛️ 政策分析师 | 监管政策、产业政策、窗口指导、政策事件窗口 | `get_news`, `get_global_news`, `get_company_announcements`, `get_industry_research_reports`, `get_broker_opinions`, `get_hot_events`, `get_invest_calendar` | A 股是政策市，政策变化直接影响板块轮动 |
+| 🏦 机构观点分析师 | 券商研报、行业研报、一致预期、机构分歧 | `get_profit_forecast`, `get_stock_research_reports`, `get_industry_research_reports`, `get_broker_opinions` | 卖方研究和一致预期能校准盈利预测、估值锚和机构关注方向 |
+| 🔥 游资追踪师 | 龙虎榜、大单流向、主力资金动态、题材热度与公告催化 | `get_stock_data`, `get_news`, `get_hot_stocks`, `get_fund_flow`, `get_dragon_tiger_board`, `get_hot_events`, `get_company_announcements` | 游资是 A 股短线定价的核心力量 |
+| 🔓 解禁监控师 | 限售股解禁、大股东减持、股权质押、正式公告证据链 | `get_insider_transactions`, `get_news`, `get_fundamentals`, `get_lockup_expiry`, `get_company_announcements`, `get_invest_calendar` | 解禁是 A 股特有的重大供给冲击因素 |
+| 🗓️ 事件窗口分析师 | 未来 30/60/90 天催化、风险窗口、触发条件 | `get_company_announcements`, `get_invest_calendar`, `get_hot_events`, `get_news` | A 股事件驱动明显，财报、股东大会、分红、政策会议和题材退潮都会改变短中期赔率 |
 
-所有 7 个 Analyst 的报告会流入后续的 Bull/Bear 辩论和三方风险辩论，确保 A 股特色因素贯穿整条决策链。
+所有 9 个 Analyst 的报告会流入后续的 Bull/Bear 辩论和三方风险辩论，确保 A 股特色因素贯穿整条决策链。
 
 ---
 
@@ -135,12 +137,13 @@
 | **同花顺** | HTTP (10jqka) | EPS 一致预期 |
 | **财联社** | HTTP (cls.cn) | 全球财经快讯 |
 | **百度股市通** | HTTP (finance.pae.baidu) | 概念板块分类、资金流向 |
+| **go-stock 兼容增强接口** | HTTP 直连复刻 | 公司公告、互动问答、个股研报、行业研报、券商观点、热门事件、投资日历 |
 
 > 完全不依赖 Tushare（积分墙）、Alpha Vantage（海外 API）、Yahoo Finance（不支持 A 股）。
 
 ---
 
-> **数据源优先级 & 东财防封（v0.2.11）**：行情 / K线 / 市值 / 财务能从 mootdx（通达信 TCP，不封 IP）或腾讯拿到的，一律走它们；东财只用于它独有的数据（龙虎榜 / 解禁 / 资金流 / 板块 / 个股新闻等）。所有东财请求统一走内置节流入口 `_em_get()`：串行限流（默认间隔 ≥1s + 0.1~0.5s 随机抖动）+ 复用 Keep-Alive 会话，多 Agent 跑批量分析不再触发临时封 IP（东财风控实测：每秒 >5 / 并发 ≥10 / 1 分钟 ≥200 触发封禁）。批量场景可设环境变量 `EM_MIN_INTERVAL=1.5~2` 进一步降速。**仅东财限流，mootdx / 腾讯 / 新浪 / 同花顺 / 财联社 / 百度 不受影响。**
+> **数据源优先级 & 东财防封（v0.2.11+）**：行情 / K线 / 市值 / 财务能从 mootdx（通达信 TCP，不封 IP）或腾讯拿到的，一律走它们；东财只用于它独有的数据（龙虎榜 / 解禁 / 资金流 / 板块 / 个股新闻 / 公告 / 研报 / 券商观点等）。所有东财请求统一走内置节流入口 `_em_get()` / `_em_post()`：串行限流（默认间隔 ≥1s + 0.1~0.5s 随机抖动）+ 复用 Keep-Alive 会话，多 Agent 跑批量分析不再触发临时封 IP（东财风控实测：每秒 >5 / 并发 ≥10 / 1 分钟 ≥200 触发封禁）。批量场景可设环境变量 `EM_MIN_INTERVAL=1.5~2` 进一步降速。**仅东财接口限流，mootdx / 腾讯 / 新浪 / 同花顺 / 财联社 / 百度 / 巨阳公社 / 雪球 / 互动易等非东财源不受影响。**
 
 ## 快速开始
 
@@ -257,8 +260,8 @@ streamlit run web/app.py
 
 - **模型自选**：侧边栏支持 9 个 LLM 供应商切换（MiniMax/DeepSeek/Qwen/GLM/OpenAI/Anthropic/Google/xAI/Ollama）
 - **一键分析**：输入 6 位 A 股代码 + 日期，点击「开始分析」
-- **实时进度**：12 阶段 pipeline 实时显示（7 分析师 → 质量门控 → 辩论 → 风控 → 决策），所有已完成阶段的报告均可展开查看
-- **完整报告**：信号卡片（Buy/Hold/Sell）、7 份分析师报告、多空辩论、风控评估
+- **实时进度**：14 阶段 pipeline 实时显示（9 分析师 → 质量门控 → 辩论 → 风控 → 决策），所有已完成阶段的报告均可展开查看
+- **完整报告**：信号卡片（Buy/Hold/Sell）、9 份分析师报告、多空辩论、风控评估
 - **报告导出**：一键下载 **Markdown**（零依赖，永远可用）或 **PDF** 完整分析报告（PDF 自动适配 Windows/macOS/Linux 中文字体）
 - **历史记录**：自动保存并展示所有历史分析
 
@@ -284,6 +287,7 @@ streamlit run web/app.py
 | `max_debate_rounds` | `1` | Bull vs Bear 辩论轮数 |
 | `max_risk_discuss_rounds` | `1` | 风险三方辩论轮数 |
 | `data_vendors` | 全部 `"a_stock"` | 数据供应商路由 |
+| `data_vendors.enhanced_research_data` | `"go_stock"`（隐式回退） | go-stock 兼容增强数据：公告、互动问答、研报、券商观点、热门事件、投资日历 |
 | `checkpoint_enabled` | `False` | 启用 SQLite 断点续跑 |
 | `memory_log_max_entries` | `None` | 交易记忆最大条目数 |
 
@@ -320,14 +324,16 @@ v0.2.12 起 Dockerfile 已内置 `fonts-noto-cjk`，重新 `docker build` 即可
 TradingAgents-Astock/
 ├── tradingagents/
 │   ├── agents/
-│   │   ├── analysts/          # 7 个分析师
+│   │   ├── analysts/          # 9 个分析师
 │   │   │   ├── market_analyst.py
 │   │   │   ├── social_media_analyst.py
 │   │   │   ├── news_analyst.py
 │   │   │   ├── fundamentals_analyst.py
 │   │   │   ├── policy_analyst.py        # A 股特化
+│   │   │   ├── institution_analyst.py   # A 股特化
 │   │   │   ├── hot_money_tracker.py     # A 股特化
-│   │   │   └── lockup_watcher.py        # A 股特化
+│   │   │   ├── lockup_watcher.py        # A 股特化
+│   │   │   └── event_analyst.py         # A 股特化
 │   │   ├── researchers/       # Bull / Bear 研究员
 │   │   ├── risk_mgmt/         # 激进 / 保守 / 中立 辩手
 │   │   ├── managers/          # Research Manager + Portfolio Manager
@@ -335,6 +341,7 @@ TradingAgents-Astock/
 │   │   └── utils/             # 状态定义、工具函数
 │   ├── dataflows/
 │   │   ├── a_stock.py         # A 股数据 vendor（直连 HTTP API，零第三方库）
+│   │   ├── go_stock_compat.py # go-stock 兼容增强接口（Python 原生复刻）
 │   │   ├── interface.py       # 数据接口抽象层
 │   │   └── ...
 │   └── graph/
